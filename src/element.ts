@@ -45,21 +45,19 @@ const STYLE = `
 .wrap { display: flex; flex-direction: column; gap: 0; container-type: inline-size; }
 .frame { border: 1px solid #7d8a75; line-height: 0; }
 canvas { width: 100%; aspect-ratio: ${DEFAULT_CANVAS_W} / ${DEFAULT_CANVAS_H}; height: auto; display: block; background-color: ${STAGE_BG}; background-image: url("${NOISE_TILE}"); background-size: 128px 128px; background-repeat: repeat; }
-.bar { display: grid; grid-template-columns: auto auto auto minmax(60px, 1fr) auto; grid-template-areas: "play step count scrub reset"; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 0 0 4px 4px; background: #233f35; color: #f1ede2; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 0 0 4px 4px; background: #233f35; color: #f1ede2; }
+.progress { display: flex; align-items: center; gap: 8px; flex: 1 1 180px; min-width: 0; }
 .bar[hidden] { display: none; }
 button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 button:hover { background: rgba(255, 255, 255, 0.12); }
-.count { grid-area: count; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0.8; }
-.bar input[type="range"] { grid-area: scrub; width: 100%; min-width: 0; margin: 0; accent-color: currentColor; }
+.count { flex: 0 0 auto; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0.8; }
+.bar input[type="range"] { flex: 1 1 60px; min-width: 0; width: auto; margin: 0; accent-color: currentColor; }
 button .icon { font-size: 1em; line-height: 1; }
-button[data-act="play"] { grid-area: play; display: inline-grid; justify-items: center; }
-button[data-act="step"] { grid-area: step; }
-button[data-act="reset"] { grid-area: reset; }
+button[data-act="play"] { display: inline-grid; justify-items: center; }
 button[data-act="play"] > .state, button[data-act="play"] > .ghost { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; }
 button[data-act="play"] > .ghost { visibility: hidden; }
 @container (max-width: 460px) {
-  .bar { grid-template-columns: repeat(3, auto); grid-template-areas: "count scrub scrub" "play step reset"; }
-  button { padding: 6px 10px; }
+  .progress { order: -1; flex: 1 1 100%; }
 }
 `;
 
@@ -256,8 +254,10 @@ export class CardDeckElement extends HTMLElement {
   <div class="bar" role="group" aria-label="playback">
     <button data-act="play" type="button"><span class="state"><span class="icon" aria-hidden="true">▶️</span><span class="label">Play</span></span><span class="ghost" aria-hidden="true"><span class="icon">⏸️</span>Pause</span><span class="ghost" aria-hidden="true"><span class="icon">▶️</span>Replay</span></button>
     <button data-act="step" type="button"><span class="icon" aria-hidden="true">⏭️</span>Step</button>
-    <span class="count" aria-live="off">0 / 0</span>
-    <input class="scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Step position" disabled />
+    <div class="progress">
+      <span class="count" aria-live="off">0 / 0</span>
+      <input class="scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Step position" disabled />
+    </div>
     <button data-act="reset" type="button"><span class="icon" aria-hidden="true">🔄</span>Reset</button>
   </div>
 </div>`;
