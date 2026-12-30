@@ -1,0 +1,27 @@
+# Deal 27 cards flipped from a1 onto a2 with flipto; card 28 moves to c, waits, then flips onto code; write the count to the pad.
+FAST = 200
+SLOW = 750
+tempo(FAST)
+anim(1)
+
+#pick = [Jh, 10d, Qs, JOKER-C, 2s]
+
+code = deck([], at(170, 170))
+c = deck([], at(420, 170))
+a1 = deck(standard(54, face(UP)), at(170, 520))
+a2 = deck([], at(420, 520))
+pad = notepad(at(951, 252), size(430, 260), scale(1.4))
+
+count = 0
+while count != 27:
+    tilt(45)
+    flipto(a1, a2, 1)
+    count += 1
+    tilt(-5, 10)
+
+tempo(SLOW)
+anim(2 / 3)
+move(a1, c, 1)
+wait(1000)
+flipto(c, code, 1)
+append(pad, count)

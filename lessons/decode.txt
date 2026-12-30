@@ -1,0 +1,99 @@
+#decoding words from aldinian deck
+
+WIDTH = 1000
+HEIGHT = 875
+canvas(WIDTH,HEIGHT)
+
+MEDIUM = 270
+SPEED_UP = MEDIUM
+SLOW = 450
+SCALE = 0.85
+VALUES_OUT = 22
+tempo(SLOW)
+anim(1)
+
+ROW1 = 200*SCALE
+ROW2 = ROW1+400*SCALE
+ROW15 = ROW1/2 + ROW2/2 - 10
+ROW3 = ROW2+210*SCALE
+ROW4 = ROW3+82
+ROW5 = ROW4+62
+COL1 = 0.2*WIDTH
+COL2 = 0.55*WIDTH
+COL3 = 0.8*WIDTH
+LH = 55
+
+
+Label1 = notepad(at(COL1,ROW15), size(310,LH))
+Label2 = notepad(at(COL2,ROW15), size(265,LH))
+
+C1 = deck([], at(COL1, ROW2), scale(SCALE))
+C2 = deck(standard(54), at(COL1, ROW1), scale(SCALE), back("chimera-58"))
+
+W1 = deck([], at(COL2, ROW2), scale(SCALE))
+W2 = deck(standard(54), at(COL2, ROW1), scale(SCALE), back("chimera-83"))
+W3 = deck([],                     at(COL3, ROW2), scale(SCALE))
+
+tempo(SLOW)
+
+Label1[0] = "deck with encoded message"
+Label2[0] = "standard sorted deck"
+
+shuffle(C2)
+wait(1000)
+
+tilt(0)
+flipto(C2, C1)
+flipto(W2, W1)
+tilt(-10,20)
+
+Captions = notepad(at(WIDTH/2,ROW4), size(970,LH))
+Counter = notepad(at(COL2,ROW3), size(130, LH))
+
+Captions[0] = "Find a match for each card. "
+Captions[0] += "Count its position from 0. " 
+Captions[0] += "Write down a number for each."
+Numbers = notepad(at(WIDTH/2,ROW5), size(970,LH))
+
+tempo(MEDIUM)
+
+loop = 1
+while loop <= VALUES_OUT:
+    if len(W3) != 0:
+        flip(W3)
+        tilt(0)
+        move(W3, W1)
+        tilt(-10,20)
+
+    SPEED_UP = SPEED_UP*0.92
+        
+    loop += 1 
+    count = 0
+    tempo(0)
+    Counter[0] = "Count: "
+    Counter[0] += count 
+
+    until top(W1) == top(C1):
+        tempo(SPEED_UP)
+        flipto(W1, W3, 1)
+
+        count += 1
+        tempo(0)
+        Counter[0] = "Count: " + count
+
+    Numbers[0] += count + "  "
+    tempo(SLOW)
+    flipto(W1, W2, 1)
+    flipto(C1, C2, 1)
+
+
+if len(C1) != 0:
+    flipto(C1,C2)
+if len(W3) != 0:
+    move(W3, W2)
+if len(W1) != 0:
+    flipto(W1, W2)
+
+remove(W1, W2, W3, C1, C2, Label1, Label2)
+remove(Counter)
+

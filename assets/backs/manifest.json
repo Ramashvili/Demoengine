@@ -1,0 +1,796 @@
+{
+  "backs": [
+    {
+      "name": "classic-01",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g46577",
+      "viewBox": "304.53 264.67 63 88"
+    },
+    {
+      "name": "classic-02",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g33544",
+      "viewBox": "145.08 264.93 63 88"
+    },
+    {
+      "name": "classic-03",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g6706",
+      "viewBox": "0 265.2 62.47 87.47"
+    },
+    {
+      "name": "classic-04",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g26234",
+      "viewBox": "433.28 270.68 63 88"
+    },
+    {
+      "name": "classic-05",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g47790",
+      "viewBox": "601.67 270.68 63 88"
+    },
+    {
+      "name": "classic-06",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g58135",
+      "viewBox": "31.22 296.91 63 88"
+    },
+    {
+      "name": "classic-07",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g46584",
+      "viewBox": "335.74 296.91 63 88"
+    },
+    {
+      "name": "classic-08",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g33537",
+      "viewBox": "168.72 297.17 63 88"
+    },
+    {
+      "name": "classic-09",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g36640",
+      "viewBox": "464.5 300.53 63 88"
+    },
+    {
+      "name": "classic-10",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g47921",
+      "viewBox": "632.63 300.8 63 88"
+    },
+    {
+      "name": "classic-11",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g8210",
+      "viewBox": "495.72 330.38 63 88"
+    },
+    {
+      "name": "classic-12",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g47972",
+      "viewBox": "663.85 330.65 63 88"
+    },
+    {
+      "name": "classic-13",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g33582",
+      "viewBox": "39.49 425.12 63 88"
+    },
+    {
+      "name": "classic-14",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g47254",
+      "viewBox": "287.36 425.12 63 88"
+    },
+    {
+      "name": "classic-15",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g56811",
+      "viewBox": "64.36 446.83 63 88"
+    },
+    {
+      "name": "classic-16",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g47242",
+      "viewBox": "314.37 446.83 63 88"
+    },
+    {
+      "name": "classic-17",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g12852",
+      "viewBox": "553.26 446.83 63 88"
+    },
+    {
+      "name": "classic-18",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g33574",
+      "viewBox": "89.22 468.53 63 88"
+    },
+    {
+      "name": "classic-19",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g47238",
+      "viewBox": "341.38 468.53 63 88"
+    },
+    {
+      "name": "classic-20",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g12860",
+      "viewBox": "597.43 468.53 63 88"
+    },
+    {
+      "name": "classic-21",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g33590",
+      "viewBox": "114.09 490.23 63 88"
+    },
+    {
+      "name": "classic-22",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g12868",
+      "viewBox": "641.6 490.23 63 88"
+    },
+    {
+      "name": "classic-23",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g47250",
+      "viewBox": "368.39 490.23 63 88"
+    },
+    {
+      "name": "classic-24",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g33556",
+      "viewBox": "138.95 511.93 63 88"
+    },
+    {
+      "name": "classic-25",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g47230",
+      "viewBox": "395.4 511.93 63 88"
+    },
+    {
+      "name": "classic-26",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g12827",
+      "viewBox": "685.76 511.93 63 88"
+    },
+    {
+      "name": "classic-27",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g33566",
+      "viewBox": "163.82 533.64 63 88"
+    },
+    {
+      "name": "classic-28",
+      "sheet": "PLAYING_CARD_BACKS.svg",
+      "id": "g47234",
+      "viewBox": "422.41 533.64 63 88"
+    },
+    {
+      "name": "chimera-01",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32314",
+      "viewBox": "4.12 287.67 63 88"
+    },
+    {
+      "name": "chimera-02",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32371",
+      "viewBox": "80.35 287.67 63 88"
+    },
+    {
+      "name": "chimera-03",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32378",
+      "viewBox": "156.58 287.67 63 88"
+    },
+    {
+      "name": "chimera-04",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32442",
+      "viewBox": "232.81 287.67 63 88"
+    },
+    {
+      "name": "chimera-05",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32449",
+      "viewBox": "309.04 287.67 63 88"
+    },
+    {
+      "name": "chimera-06",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32463",
+      "viewBox": "385.27 287.67 63 88"
+    },
+    {
+      "name": "chimera-07",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32512",
+      "viewBox": "461.5 287.67 63 88"
+    },
+    {
+      "name": "chimera-08",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32519",
+      "viewBox": "537.73 287.67 63 88"
+    },
+    {
+      "name": "chimera-09",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32568",
+      "viewBox": "613.96 287.67 63 88"
+    },
+    {
+      "name": "chimera-10",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32575",
+      "viewBox": "690.18 287.67 63 88"
+    },
+    {
+      "name": "chimera-11",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32599",
+      "viewBox": "766.41 287.67 63 88"
+    },
+    {
+      "name": "chimera-12",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32606",
+      "viewBox": "842.64 287.67 63 88"
+    },
+    {
+      "name": "chimera-13",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32613",
+      "viewBox": "918.87 287.67 63 88"
+    },
+    {
+      "name": "chimera-14",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32328",
+      "viewBox": "4.12 395.51 63 88"
+    },
+    {
+      "name": "chimera-15",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32363",
+      "viewBox": "80.35 395.51 63 88"
+    },
+    {
+      "name": "chimera-16",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32385",
+      "viewBox": "156.58 395.51 63 88"
+    },
+    {
+      "name": "chimera-17",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32434",
+      "viewBox": "232.81 395.51 63 88"
+    },
+    {
+      "name": "chimera-18",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32456",
+      "viewBox": "309.04 395.51 63 88"
+    },
+    {
+      "name": "chimera-19",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32470",
+      "viewBox": "385.27 395.51 63 88"
+    },
+    {
+      "name": "chimera-20",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32505",
+      "viewBox": "461.5 395.51 63 88"
+    },
+    {
+      "name": "chimera-21",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32526",
+      "viewBox": "537.73 395.51 63 88"
+    },
+    {
+      "name": "chimera-22",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32561",
+      "viewBox": "613.96 395.51 63 88"
+    },
+    {
+      "name": "chimera-23",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32582",
+      "viewBox": "690.18 395.51 63 88"
+    },
+    {
+      "name": "chimera-24",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32620",
+      "viewBox": "766.41 395.51 63 88"
+    },
+    {
+      "name": "chimera-25",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32627",
+      "viewBox": "842.64 395.51 63 88"
+    },
+    {
+      "name": "chimera-26",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32633",
+      "viewBox": "918.87 395.51 63 88"
+    },
+    {
+      "name": "chimera-27",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32335",
+      "viewBox": "4.12 503.35 63 88"
+    },
+    {
+      "name": "chimera-28",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32356",
+      "viewBox": "80.35 503.35 63 88"
+    },
+    {
+      "name": "chimera-29",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32392",
+      "viewBox": "156.58 503.35 63 88"
+    },
+    {
+      "name": "chimera-30",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32420",
+      "viewBox": "232.81 503.35 63 88"
+    },
+    {
+      "name": "chimera-31",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32427",
+      "viewBox": "309.04 503.35 63 88"
+    },
+    {
+      "name": "chimera-32",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32477",
+      "viewBox": "385.27 503.35 63 88"
+    },
+    {
+      "name": "chimera-33",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32498",
+      "viewBox": "461.5 503.35 63 88"
+    },
+    {
+      "name": "chimera-34",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32533",
+      "viewBox": "537.73 503.35 63 88"
+    },
+    {
+      "name": "chimera-35",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32554",
+      "viewBox": "613.96 503.35 63 88"
+    },
+    {
+      "name": "chimera-36",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32662",
+      "viewBox": "690.18 503.35 63 88"
+    },
+    {
+      "name": "chimera-37",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32640",
+      "viewBox": "766.41 503.35 63 88"
+    },
+    {
+      "name": "chimera-38",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32647",
+      "viewBox": "842.64 503.35 63 88"
+    },
+    {
+      "name": "chimera-39",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32654",
+      "viewBox": "918.87 503.35 63 88"
+    },
+    {
+      "name": "chimera-40",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32342",
+      "viewBox": "4.12 611.2 63 88"
+    },
+    {
+      "name": "chimera-41",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32349",
+      "viewBox": "80.35 611.2 63 88"
+    },
+    {
+      "name": "chimera-42",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32399",
+      "viewBox": "156.58 611.2 63 88"
+    },
+    {
+      "name": "chimera-43",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32406",
+      "viewBox": "232.81 611.2 63 88"
+    },
+    {
+      "name": "chimera-44",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32413",
+      "viewBox": "309.04 611.2 63 88"
+    },
+    {
+      "name": "chimera-45",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32484",
+      "viewBox": "385.27 611.2 63 88"
+    },
+    {
+      "name": "chimera-46",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32491",
+      "viewBox": "461.5 611.2 63 88"
+    },
+    {
+      "name": "chimera-47",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32540",
+      "viewBox": "537.73 611.2 63 88"
+    },
+    {
+      "name": "chimera-48",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32547",
+      "viewBox": "613.96 611.2 63 88"
+    },
+    {
+      "name": "chimera-49",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32592",
+      "viewBox": "690.18 611.2 63 88"
+    },
+    {
+      "name": "chimera-50",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32669",
+      "viewBox": "766.41 611.2 63 88"
+    },
+    {
+      "name": "chimera-51",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32676",
+      "viewBox": "842.64 611.2 63 88"
+    },
+    {
+      "name": "chimera-52",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g32683",
+      "viewBox": "918.87 611.2 63 88"
+    },
+    {
+      "name": "chimera-53",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30292",
+      "viewBox": "0 764.34 63 88"
+    },
+    {
+      "name": "chimera-54",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30309",
+      "viewBox": "76.23 764.34 63 88"
+    },
+    {
+      "name": "chimera-55",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30326",
+      "viewBox": "152.46 764.34 63 88"
+    },
+    {
+      "name": "chimera-56",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30343",
+      "viewBox": "228.69 764.34 63 88"
+    },
+    {
+      "name": "chimera-57",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30360",
+      "viewBox": "304.92 764.34 63 88"
+    },
+    {
+      "name": "chimera-58",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30377",
+      "viewBox": "381.15 764.34 63 88"
+    },
+    {
+      "name": "chimera-59",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30394",
+      "viewBox": "457.37 764.34 63 88"
+    },
+    {
+      "name": "chimera-60",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30411",
+      "viewBox": "533.6 764.34 63 88"
+    },
+    {
+      "name": "chimera-61",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30428",
+      "viewBox": "609.83 764.34 63 88"
+    },
+    {
+      "name": "chimera-62",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30445",
+      "viewBox": "686.06 764.34 63 88"
+    },
+    {
+      "name": "chimera-63",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30462",
+      "viewBox": "762.29 764.34 63 88"
+    },
+    {
+      "name": "chimera-64",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30479",
+      "viewBox": "838.52 764.34 63 88"
+    },
+    {
+      "name": "chimera-65",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30496",
+      "viewBox": "914.75 764.34 63 88"
+    },
+    {
+      "name": "chimera-66",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30513",
+      "viewBox": "0 872.18 63 88"
+    },
+    {
+      "name": "chimera-67",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30530",
+      "viewBox": "76.23 872.18 63 88"
+    },
+    {
+      "name": "chimera-68",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30547",
+      "viewBox": "152.46 872.18 63 88"
+    },
+    {
+      "name": "chimera-69",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30564",
+      "viewBox": "228.69 872.18 63 88"
+    },
+    {
+      "name": "chimera-70",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30581",
+      "viewBox": "304.92 872.18 63 88"
+    },
+    {
+      "name": "chimera-71",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30598",
+      "viewBox": "381.15 872.18 63 88"
+    },
+    {
+      "name": "chimera-72",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30615",
+      "viewBox": "457.38 872.18 63 88"
+    },
+    {
+      "name": "chimera-73",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30632",
+      "viewBox": "533.6 872.18 63 88"
+    },
+    {
+      "name": "chimera-74",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30649",
+      "viewBox": "609.83 872.18 63 88"
+    },
+    {
+      "name": "chimera-75",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30666",
+      "viewBox": "686.06 872.18 63 88"
+    },
+    {
+      "name": "chimera-76",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30683",
+      "viewBox": "762.29 872.18 63 88"
+    },
+    {
+      "name": "chimera-77",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30700",
+      "viewBox": "838.52 872.18 63 88"
+    },
+    {
+      "name": "chimera-78",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30717",
+      "viewBox": "914.75 872.18 63 88"
+    },
+    {
+      "name": "chimera-79",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30734",
+      "viewBox": "0 980.03 63 88"
+    },
+    {
+      "name": "chimera-80",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30751",
+      "viewBox": "76.23 980.03 63 88"
+    },
+    {
+      "name": "chimera-81",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30768",
+      "viewBox": "152.46 980.03 63 88"
+    },
+    {
+      "name": "chimera-82",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30785",
+      "viewBox": "228.69 980.03 63 88"
+    },
+    {
+      "name": "chimera-83",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30802",
+      "viewBox": "304.92 980.03 63 88"
+    },
+    {
+      "name": "chimera-84",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30819",
+      "viewBox": "381.15 980.03 63 88"
+    },
+    {
+      "name": "chimera-85",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30836",
+      "viewBox": "457.38 980.03 63 88"
+    },
+    {
+      "name": "chimera-86",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30853",
+      "viewBox": "533.6 980.03 63 88"
+    },
+    {
+      "name": "chimera-87",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30870",
+      "viewBox": "609.83 980.03 63 88"
+    },
+    {
+      "name": "chimera-88",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30887",
+      "viewBox": "686.06 980.03 63 88"
+    },
+    {
+      "name": "chimera-89",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30904",
+      "viewBox": "762.29 980.03 63 88"
+    },
+    {
+      "name": "chimera-90",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30921",
+      "viewBox": "838.52 980.03 63 88"
+    },
+    {
+      "name": "chimera-91",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30938",
+      "viewBox": "914.75 980.03 63 88"
+    },
+    {
+      "name": "chimera-92",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30955",
+      "viewBox": "0 1087.87 63 88"
+    },
+    {
+      "name": "chimera-93",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30972",
+      "viewBox": "76.23 1087.87 63 88"
+    },
+    {
+      "name": "chimera-94",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g30989",
+      "viewBox": "152.46 1087.87 63 88"
+    },
+    {
+      "name": "chimera-95",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g31006",
+      "viewBox": "228.69 1087.87 63 88"
+    },
+    {
+      "name": "chimera-96",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g31023",
+      "viewBox": "304.92 1087.87 63 88"
+    },
+    {
+      "name": "chimera-97",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g31040",
+      "viewBox": "381.15 1087.87 63 88"
+    },
+    {
+      "name": "chimera-98",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g31057",
+      "viewBox": "457.38 1087.87 63 88"
+    },
+    {
+      "name": "chimera-99",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g31074",
+      "viewBox": "533.6 1087.87 63 88"
+    },
+    {
+      "name": "chimera-100",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g31091",
+      "viewBox": "609.83 1087.87 63 88"
+    },
+    {
+      "name": "chimera-101",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g31108",
+      "viewBox": "686.06 1087.87 63 88"
+    },
+    {
+      "name": "chimera-102",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g31125",
+      "viewBox": "762.29 1087.87 63 88"
+    },
+    {
+      "name": "chimera-103",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g31142",
+      "viewBox": "838.52 1087.87 63 88"
+    },
+    {
+      "name": "chimera-104",
+      "sheet": "PLAYING_CARD BACKS-CHIMERA.svg",
+      "id": "g31159",
+      "viewBox": "914.75 1087.87 63 88"
+    }
+  ]
+}

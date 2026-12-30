@@ -1,0 +1,33 @@
+{
+  "name": "demoengine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/cards.js",
+  "module": "./dist/cards.esm.js",
+  "exports": {
+    ".": {
+      "import": "./dist/cards.esm.js",
+      "default": "./dist/cards.js"
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"tests/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  },
+  "license": "MIT",
+  "homepage": "https://ramashvili.github.io/Demoengine/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ramashvili/Demoengine.git"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

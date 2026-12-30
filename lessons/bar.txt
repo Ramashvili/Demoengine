@@ -1,0 +1,32 @@
+# Flip three cards onto B, shuffle A, move B back to A, shuffle again, then count Jc's 0-based depth while flipping cards onto B.
+tempo(280)
+anim(1)
+
+pad = notepad(size(420, 260), at(944, 252), scale(1.4))
+A = deck(standard(54), at(210, 370), back("chimera-57"))
+B = deck([Jc,Jc,Jc], at(535, 460), back("classic-07"))
+
+tilt(-55,55)
+tempo(1200)
+flipto(A, B, 3)
+shuffle(A)
+
+tilt(-8,17)
+flip(B)
+flip(B)
+move(B, A)
+shuffle(A)
+
+
+
+target = Jc
+pad[0] = "How deep is " + target + " card?"
+pad[1] = "We expect value between 0 and 53."
+pad[3] = "depth: "
+
+tempo(280)
+i = 0
+until top(B) == target:
+    flipto(A, B, 1)
+    pad[3] = "depth: " + i
+    i += 1

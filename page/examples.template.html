@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demoengine: examples</title>
+<script src="theme.js"></script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #15191a; --fg: #e7e4db; --muted: #a19d93; --link: #93cdbb;
+    --rule: #303638; --hover: rgba(255, 255, 255, 0.08);
+    --code-bg: rgba(255, 255, 255, 0.08); --pre-bg: #22282a;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f3f1ec; --fg: #1d1d1f; --muted: #6b675f; --link: #1c5b9e;
+    --rule: #e0dcd2; --hover: rgba(0, 0, 0, 0.06);
+    --code-bg: rgba(0, 0, 0, 0.05); --pre-bg: #eae7df;
+  }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+  main { max-width: 1560px; margin: 0 auto; padding: 20px 24px 60px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .subtitle { margin: 0; color: var(--muted); font-size: 15px; }
+  a { color: var(--link); }
+  p { margin: 0 0 10px; }
+  code { font: 0.92em ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; background: var(--code-bg); padding: 1px 4px; border-radius: 3px; }
+  .entry { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr); gap: 16px 24px; align-items: start; margin: 0 0 26px; }
+  .demo { min-width: 0; }
+  .demo card-deck { display: block; width: 100%; }
+  .side { min-width: 0; }
+  .side p { margin: 0 0 10px; max-width: 72ch; }
+  .side .desc { font-size: 14px; }
+  pre.script { margin: 0 0 10px; padding: 10px 12px; background: var(--pre-bg); border-radius: 6px; overflow-x: auto; }
+  pre.script code { background: none; padding: 0; font: 12.5px/1.45 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; display: block; }
+  @media (max-width: 900px) { .entry { grid-template-columns: 1fr; } }
+  .tabs { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin: 0 0 22px; }
+  .tabs a { display: block; padding: 6px 14px; font-size: 14px; text-decoration: none; color: var(--fg); border-right: 1px solid var(--rule); }
+  .tabs a:last-child { border-right: 0; }
+  .tabs a:hover { background: var(--hover); }
+  .tabs a[aria-current="page"] { background: var(--link); color: var(--bg); font-weight: 600; }
+  .credit { font-size: 11px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin: 28px 0 0; }
+  .credit + .credit { border-top: 0; padding-top: 0; margin-top: 2px; }
+  .credit a { color: inherit; }
+  .theme { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid var(--rule); border-radius: 6px; background: transparent; color: var(--fg); cursor: pointer; white-space: nowrap; }
+  .theme:hover { background: var(--hover); }
+</style>
+</head>
+<body>
+<main>
+  <header class="head">
+    <div>
+      <h1>Demoengine</h1>
+      <p class="subtitle">Card scripts by example</p>
+    </div>
+    <button class="theme" type="button">Light theme</button>
+  </header>
+  <nav class="tabs" aria-label="Site pages">
+    <a href="examples.html" aria-current="page">Examples</a>
+    <a href="lessons.html">Lessons</a>
+    <a href="index.html">Playground</a>
+  </nav>
+<!--EXAMPLES-->
+  <p class="credit">Card art: <a href="https://totalnonsense.com/open-source-vector-playing-cards/">Vector Playing Cards 3.2</a> by Chris Aguilar, © 2011, 2021 · under <a href="assets/licenses/LGPL-3.0.txt">LGPL 3.0</a> (GPL 3.0 terms incorporated) · <a href="assets/licenses/GPL-3.0.txt">GPL 3.0 text</a> · <a href="assets/licenses/AUTHORS.txt">authors</a></p>
+  <p class="credit credit-type">Typeface inside animations: <a href="https://typeof.net/Iosevka/">Iosevka</a> subset by Renzhi Li (Belleve Invis), under <a href="assets/licenses/OFL-Iosevka.txt">SIL OFL 1.1</a></p>
+  <p class="credit">Demoengine code: <a href="LICENSE">MIT License</a> · <a href="https://github.com/Ramashvili/Demoengine">source on GitHub</a></p>
+</main>
+<script src="cards.js"></script>
+</body>
+</html>

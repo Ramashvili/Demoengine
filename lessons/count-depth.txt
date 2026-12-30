@@ -1,0 +1,24 @@
+# Count how deep a chosen card is in the deck: the question sits on the first
+# notepad line, the count on the second, rewritten after every card (never
+# appended). Set target to any card literal below.
+tempo(280)
+anim(1)
+
+pad = notepad(size(420, 260), at(944, 252), scale(1.4))
+A = deck(standard(54), at(210, 370), back("chimera-57"))
+B = deck([], at(535, 460))
+
+tempo(1200)
+shuffle(A)
+
+target = Jc
+pad[0] = "How deep is " + target + " card?"
+pad[1] = "We expect value between 0 and 53."
+pad[3] = "depth: "
+
+tempo(130)
+i = 0
+until top(B) == target:
+    flipto(A, B, 1)
+    pad[3] = "depth: " + i
+    i += 1
