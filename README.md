@@ -106,8 +106,8 @@ Notepad text uses a bundled Iosevka subset, so line wrapping is identical on eve
 Runnable examples live in `lessons/`:
 
 - `lessons/lessons.md` is the numbered language reference, rendered as `lessons.html`.
-- `lessons/count-depth.txt` and `lessons/decode.txt` are the complete example scripts rendered on `examples.html`; other `.txt` scripts in `lessons/` remain available to the lessons. The Playground page `index.html` is a work-in-progress placeholder.
-- Live site (demonstration and lessons for Demoengine): <https://ramashvili.github.io/Demoengine/> (Playground), <https://ramashvili.github.io/Demoengine/lessons.html> (Lessons), <https://ramashvili.github.io/Demoengine/examples.html> (Examples).
+- `lessons/count-depth.txt` and `lessons/decode.txt` are the complete example scripts rendered on the landing page `index.html` (the Examples page); other `.txt` scripts in `lessons/` remain available to the lessons. The Playground page `playground.html` is a work-in-progress placeholder.
+- Live site (demonstration and lessons for Demoengine): <https://ramashvili.github.io/Demoengine/> (Examples), <https://ramashvili.github.io/Demoengine/lessons.html> (Lessons), <https://ramashvili.github.io/Demoengine/playground.html> (Playground).
 
 # LIMITS
 
@@ -134,7 +134,7 @@ Runnable examples live in `lessons/`:
 
 # SEE ALSO
 
-`lessons/lessons.md` (language reference by example), `examples.html` (the lesson scripts), <https://ramashvili.github.io/Demoengine/> (live site), `AGENTS.md` (maintainer notes).
+`lessons/lessons.md` (language reference by example), `index.html` (the lesson scripts, landing page), <https://ramashvili.github.io/Demoengine/> (live site), `AGENTS.md` (maintainer notes).
 
 # CREDITS
 

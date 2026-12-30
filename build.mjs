@@ -51,7 +51,7 @@ for (let i = 0; i < args.length; i++) {
 }
 if (requested !== null && scriptPaths !== null) fail('give either --backs or --scripts, not both');
 
-for (const need of ['src/main.ts', 'src/index.ts', 'assets/faces', 'assets/backs', 'assets/backs/manifest.json', 'assets/fonts', 'assets/licenses', 'lessons/lessons.md', 'page/index.html', 'page/lessons.template.html', 'page/examples.template.html']) {
+for (const need of ['src/main.ts', 'src/index.ts', 'assets/faces', 'assets/backs', 'assets/backs/manifest.json', 'assets/fonts', 'assets/licenses', 'lessons/lessons.md', 'page/playground.html', 'page/lessons.template.html', 'page/examples.template.html']) {
   if (!existsSync(join(ROOT, need))) fail(`missing input '${need}' next to build.mjs`);
 }
 /** Scripts shown on the examples page, in page order. */
@@ -292,19 +292,19 @@ async function scriptErrors() {
     check(`lessons/${name}`, readFileSync(join(lessonsDir, name), 'utf8'));
   }
   blocks.forEach((source, i) => check(`lessons/lessons.md example ${i + 1}`, source));
-  const indexHtml = readFileSync(join(ROOT, 'page/index.html'), 'utf8');
+  const indexHtml = readFileSync(join(ROOT, 'page/playground.html'), 'utf8');
   const inline = /<script\b[^>]*type=["']text\/carddeck["'][^>]*>([\s\S]*?)<\/script>/gi;
   let m;
   let n = 0;
-  while ((m = inline.exec(indexHtml))) check(`page/index.html inline script ${++n}`, m[1]);
+  while ((m = inline.exec(indexHtml))) check(`page/playground.html inline script ${++n}`, m[1]);
   return errors;
 }
 
 // Build into a staging directory beside --out and move the finished files in.
 // A failed build leaves the previous output untouched and nothing half-written.
 const stage = join(dirname(out), `.${basename(out)}.building-${process.pid}`);
-const OWNED = ['cards.js', 'cards.esm.js', 'LICENSE', 'index.html', 'lessons.html', 'examples.html', 'theme.js', 'assets/faces.pack', 'assets/backs', 'assets/fonts', 'assets/licenses', 'lessons'];
-const STALE = ['assets/faces'];
+const OWNED = ['cards.js', 'cards.esm.js', 'LICENSE', 'index.html', 'lessons.html', 'playground.html', 'theme.js', 'assets/faces.pack', 'assets/backs', 'assets/fonts', 'assets/licenses', 'lessons'];
+const STALE = ['assets/faces', 'examples.html'];
 
 try {
   rmSync(stage, { recursive: true, force: true });
@@ -337,13 +337,13 @@ try {
     writeFileSync(join(stage, 'assets/backs', `${b}.svg`), cutBackSvg(sheet, spec, b));
   }
   cpSync(join(ROOT, 'lessons'), join(stage, 'lessons'), { recursive: true });
-  writeFileSync(join(stage, 'index.html'), readFileSync(join(ROOT, 'page/index.html'), 'utf8'));
+  writeFileSync(join(stage, 'playground.html'), readFileSync(join(ROOT, 'page/playground.html'), 'utf8'));
   const lessonsTemplate = readFileSync(join(ROOT, 'page/lessons.template.html'), 'utf8');
   if (!lessonsTemplate.includes('<!--LESSONS-->')) fail('page/lessons.template.html is missing the <!--LESSONS--> marker');
   writeFileSync(join(stage, 'lessons.html'), lessonsTemplate.replace('<!--LESSONS-->', lessonsDocPage(lessonsText)));
   const examplesTemplate = readFileSync(join(ROOT, 'page/examples.template.html'), 'utf8');
   if (!examplesTemplate.includes('<!--EXAMPLES-->')) fail('page/examples.template.html is missing the <!--EXAMPLES--> marker');
-  writeFileSync(join(stage, 'examples.html'), examplesTemplate.replace('<!--EXAMPLES-->', exampleFigures()));
+  writeFileSync(join(stage, 'index.html'), examplesTemplate.replace('<!--EXAMPLES-->', exampleFigures()));
   copyFileSync(join(ROOT, 'page/theme.js'), join(stage, 'theme.js'));
   copyFileSync(join(ROOT, 'LICENSE'), join(stage, 'LICENSE'));
 

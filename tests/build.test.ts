@@ -230,11 +230,11 @@ test('a default build succeeds with a broken lesson and reports its error after 
   }
 });
 
-test('the examples page shows only count-depth.txt and decode.txt with description and code beside each demo', () => {
+test('the landing Examples page shows only count-depth.txt and decode.txt with description and code beside each demo', () => {
   withOut((out) => {
     const r = runBuild(['--out', out]);
     assert.equal(r.status, 0, r.stderr);
-    const html = readFileSync(join(out, 'examples.html'), 'utf8');
+    const html = readFileSync(join(out, 'index.html'), 'utf8');
     assert.ok(!html.includes('<!--EXAMPLES-->'), 'marker is substituted');
     assert.ok(!html.includes('Fallback for browsers without JavaScript'), 'no no-JavaScript fallback blocks');
     const names = ['count-depth.txt', 'decode.txt'];
@@ -258,13 +258,14 @@ test('the examples page shows only count-depth.txt and decode.txt with descripti
       assert.ok(html.includes(pre), `code block for ${name}`);
       assert.ok(html.indexOf(desc) < html.indexOf(pre), `description comes before code for ${name}`);
     }
-    const idx = readFileSync(join(out, 'index.html'), 'utf8');
-    assert.ok(idx.includes('lessons.html'));
-    assert.ok(idx.includes('examples.html'));
-    assert.ok(idx.includes('Work in progress.'), 'Playground is a work-in-progress placeholder');
-    assert.ok(!idx.includes('<card-deck'), 'no demos or scripts on Playground');
-    assert.ok(!idx.includes('<pre class="script">'), 'no script code on Playground');
-    assert.ok(!idx.includes('<noscript>'), 'no no-JavaScript fallback on Playground');
+    assert.ok(!existsSync(join(out, 'examples.html')), 'old examples.html is stale and removed');
+    const playground = readFileSync(join(out, 'playground.html'), 'utf8');
+    assert.ok(playground.includes('Work in progress.'), 'Playground is a work-in-progress placeholder');
+    assert.ok(playground.includes('lessons.html'));
+    assert.ok(playground.includes('index.html'));
+    assert.ok(!playground.includes('<card-deck'), 'no demos or scripts on Playground');
+    assert.ok(!playground.includes('<pre class="script">'), 'no script code on Playground');
+    assert.ok(!playground.includes('<noscript>'), 'no no-JavaScript fallback on Playground');
   });
 });
 
@@ -293,14 +294,14 @@ test('the build turns lessons/lessons.md into a playable lessons page', () => {
     assert.ok(html.includes('assets/licenses/OFL-Iosevka.txt'));
     assert.ok(html.includes('&lt;='), 'code in prose is escaped');
     assert.ok(!html.includes('<!--LESSONS-->'));
-    for (const page of ['index.html', 'lessons.html', 'examples.html']) {
+    for (const page of ['index.html', 'lessons.html', 'playground.html']) {
       const h = readFileSync(join(out, page), 'utf8');
       assert.match(h, /<h1>Demoengine<\/h1>/);
       const nav = h.match(/<nav class="tabs" aria-label="Site pages">[\s\S]*?<\/nav>/)?.[0] ?? '';
       assert.ok(nav, `${page}: tabs nav`);
       assert.match(nav, new RegExp(`<a href="${page}" aria-current="page">`));
       assert.equal([...nav.matchAll(/aria-current="page"/g)].length, 1, page);
-      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['examples.html', 'lessons.html', 'index.html'], page);
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['index.html', 'lessons.html', 'playground.html'], page);
       assert.ok(h.includes('<p class="credit">Card art:') && h.includes('<p class="credit credit-type">Typeface inside animations:'), page);
       assert.ok(h.includes('<p class="credit">Demoengine code: <a href="LICENSE">MIT License</a> · <a href="https://github.com/Ramashvili/Demoengine">source on GitHub</a></p>'), page);
       assert.match(h, /<script src="theme\.js"><\/script>/);
