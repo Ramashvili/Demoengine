@@ -1,6 +1,6 @@
 # Card scripts by example
 
-`demoengine` script language, by example. A script is a sequence of statements addressed to a card table.
+`demoengine` script language, by example. A script is a sequence of statements addressed to a card table: one statement per line, with blank lines and `#` comments ignored.
 
 Card literal syntax: `<rank><suit>`, where `<rank>` is one of `A`, `2`..`10`, `J`, `Q`, `K` and `<suit>` is a lowercase `d`, `c`, `h` or `s` (`As`, `10h`, `Kd`); joker literals are `JOKER-B` and `JOKER-C`. An uppercase suit (for example `10H`) is an error.
 
@@ -10,7 +10,7 @@ Card literal syntax: `<rank><suit>`, where `<rank>` is one of `A`, `2`..`10`, `J
 A = deck([10h, 5d, JOKER-B])
 ```
 
-`A = deck([...])` allocates a stack and binds it to `A`. The list is ordered top-first: `10h` is the top card, `JOKER-B` the bottom card. Cards are initially face-down. The pile is anchored on its bottom card.
+`A = deck([...])` allocates a stack and binds it to `A`. The list is ordered top-first: `10h` is the top card, `JOKER-B` the bottom card. Cards are initially face-down. The pile is anchored on its bottom card. Names start with a letter or underscore and continue with letters, digits and underscores; keywords, constants and built-in call names are reserved and cannot be used as names.
 
 ## 2. Placing and sizing a stack
 
@@ -22,7 +22,7 @@ B = deck([10h, JOKER-B], at(240, 430), scale(0.8), back("classic-07"))
 
 `canvas(width, height)` sets the logical stage size in whole pixels (default 1280 by 720; each side 64 to 4096). It is a setting and must come before the first action; coordinates and sizes stay in stage units, and the element scales the stage uniformly to its container width with the canvas aspect ratio matching the stage.
 
-Option arguments are calls evaluated inside the call that accepts them. `at(x, y)` sets the centre of the bottom card of the pile; without it, stacks are laid out from (240, 430), 240 apart. `scale(s)` multiplies the drawn size. `back("name")` selects the card back from `assets/backs/`.
+Option arguments are calls evaluated inside the call that accepts them. `at(x, y)` sets the centre of the bottom card of the pile; coordinates may be fractional, and without `at` stacks are laid out from (240, 430), 240 apart. `scale(s)` multiplies the drawn size (a number greater than 0, fractions allowed). `back("name")` selects the card back from `assets/backs/`; without it, `classic-01` is used. A card keeps the back of the stack it was declared in when it moves to another stack.
 
 ## 3. A standard deck
 
@@ -64,7 +64,7 @@ pad = notepad(at(340, 330), size(520, 260))
 append(pad, "wide pad")
 ```
 
-`size(w, h)` sets the width and height of the paper in stage units at scale 1; defaults are 360 by 480. `scale(s)` multiplies the whole notepad uniformly, including its text and line spacing; `size` changes only the paper box, so a wider pad wraps text at a wider column and a shorter pad shows fewer ruled rows.
+`size(w, h)` sets the width and height of the paper in stage units at scale 1 (fractions allowed; both greater than 0); defaults are 360 by 480. `scale(s)` multiplies the whole notepad uniformly, including its text and line spacing; `size` changes only the paper box, so a wider pad wraps text at a wider column and a shorter pad shows fewer ruled rows.
 
 ## 8. Reading the table: len and top
 
@@ -102,7 +102,7 @@ move(A, B, 1)
 move(A, B, 1)
 ```
 
-The third operand of `move` specifies the card count: `1` selects the top card only. If omitted, the count defaults to `all`.
+The third operand of `move` specifies the card count: `1` selects the top card only. The count must be a positive whole number; if omitted, it defaults to `all`.
 
 ## 11. Shuffling a stack
 
@@ -126,9 +126,9 @@ tilt(45, -175)
 move(A, B, 2)
 ```
 
-`tilt(deg)` sets a fixed landing angle in degrees, with 0 upright; `tilt(lo, hi)` selects a fresh angle for each moved card. Angles may be fractional. The default setting is `tilt(-10, 20)`. `tilt` may be called anywhere and applies to every move and `flipto` compiled after it.
+`tilt(deg)` sets a fixed landing angle in degrees, with 0 upright; `tilt(lo, hi)` selects a fresh angle for each moved card. Angles are absolute landing angles (they do not accumulate) and may be fractional. The default setting is `tilt(-10, 20)`. `tilt` may be called anywhere and applies to every move and `flipto` compiled after it.
 
-Angles are interpreted modulo 360: a two-operand range traverses the circle from `lo` to `hi` in the increasing direction, wrapping at 360. `tilt(45, -175)` denotes the 140-degree arc 45..185 (equivalent to -175); operands are not swapped, so `tilt(20, -10)` traverses the long arc 20..350. Equal endpoints fix the angle (`tilt(45, 45)` is 45); a full turn (`tilt(0, 360)`) spans the whole circle. Every card of the transferred packet receives a landing angle from the setting (each its own draw for a range); cards already on the destination stack retain their tilt. `flip` takes no fresh angle: it reverses the stack, turns every card over and mirrors each card's tilt (`+x` becomes `-x` and back; `0` stays `0`).
+Angles are interpreted modulo 360: a two-operand range traverses the circle from `lo` to `hi` in the increasing direction, wrapping at 360; the starting angle is included and the ending angle excluded (unless the endpoints are equal). `tilt(45, -175)` denotes the 140-degree arc 45..185 (equivalent to -175); operands are not swapped, so `tilt(20, -10)` traverses the long arc 20..350. Equal endpoints fix the angle (`tilt(45, 45)` is 45); a full turn (`tilt(0, 360)`) spans the whole circle. Every card of the transferred packet receives a landing angle from the setting (each its own draw for a range); cards already on the destination stack retain their tilt. `flip` takes no fresh angle: it reverses the stack, turns every card over and mirrors each card's tilt (`+x` becomes `-x` and back; `0` stays `0`).
 
 ## 13. Flipping while moving
 
@@ -155,7 +155,7 @@ anim(0)
 move(A, B, 1)
 ```
 
-`tempo(ms)` sets step duration in milliseconds as a non-negative number (fractions are allowed); `anim(share)` sets the fraction of that duration spent animating, in `[0, 1]`; the remainder of the step is idle. Defaults are `tempo(1000)` and `anim(0.8)`. `anim(0)` commits the step result immediately; `anim(1)` occupies the whole step with motion. Only `move`, `flipto`, `flip`, `shuffle` and `remove` animate, and stacks or notepads created after the first action fly in; a notepad write commits at once. Both settings may be called mid-script and affect subsequent steps; changing `tempo` rescales the flight time of the share already in effect.
+`tempo(ms)` sets step duration in milliseconds as a non-negative number (fractions are allowed); `anim(share)` sets the fraction of that duration spent animating, in `[0, 1]`; the remainder of the step is idle. Defaults are `tempo(1000)` and `anim(0.8)` (an 800 ms flight). The flight time is rounded to the nearest whole millisecond. `anim(0)` commits the step result immediately; `anim(1)` occupies the whole step with motion. Only `move`, `flipto`, `flip`, `shuffle` and `remove` animate, and stacks or notepads created after the first action fly in; a notepad write commits at once. Both settings may be called mid-script and affect subsequent steps; changing `tempo` rescales the flight time of the share already in effect.
 
 ## 15. Waiting
 
@@ -167,7 +167,7 @@ wait(800)
 move(A, B, 1)
 ```
 
-`wait(ms)` is a step that pauses for the specified number of milliseconds. Its duration is intrinsic: a `wait(800)` step lasts 800 ms and performs no motion regardless of `tempo` or `anim`.
+`wait(ms)` is a step that pauses for the specified number of milliseconds (a non-negative number; fractions are allowed). Its duration is intrinsic: a `wait(800)` step lasts 800 ms and performs no motion regardless of `tempo` or `anim`.
 
 ## 16. Numbers and text
 
@@ -287,7 +287,7 @@ append(pad, rank(JOKER-B))
 append(pad, matches(JOKER-B, "JOKER-?"))
 ```
 
-`suit(card)` returns the suit as `"d"`, `"c"`, `"h"` or `"s"`, and `nil` for a joker. `rank(card)` returns a number so ranks compare with `<`, `<=`, `==`, `>=` and `>`: `A` is 1, `2` to `10` are their face values, `J` is 11, `Q` is 12, `K` is 13, and both jokers are 14. `matches(card, pattern)` tests the canonical card text (`10h`, `Ad`, `JOKER-B`) against a string pattern: `*` matches any sequence and `?` matches one character, so `*h` is hearts, `10*` is tens, `?h` is a single-character-rank heart, and `JOKER-?` is either joker.
+`suit(card)` returns the suit as `"d"`, `"c"`, `"h"` or `"s"`, and `nil` for a joker. `rank(card)` returns a number so ranks compare with `<`, `<=`, `==`, `>=` and `>`: `A` is 1, `2` to `10` are their face values, `J` is 11, `Q` is 12, `K` is 13, and both jokers are 14. `matches(card, pattern)` tests whether the canonical card text (`10h`, `Ad`, `JOKER-B`) matches a string pattern in full: `*` matches any sequence and `?` matches one character, so `*h` is hearts, `10*` is tens, `?h` is a single-character-rank heart, and `JOKER-?` is either joker.
 
 ## 25. Editing notepad lines
 
@@ -354,7 +354,7 @@ else:
     append(pad, "check the deck")
 ```
 
-`if cond:` executes its indented block when the condition is `True`; the optional `else:` block executes otherwise. `and`, `or` and `not` combine conditions. There is no `elif`; nest an `if` inside the `else:` block instead.
+`if cond:` executes its indented block when the condition is `True`; the condition must evaluate to a boolean, as in a loop. The optional `else:` block executes otherwise. `and`, `or` and `not` combine conditions. There is no `elif`; nest an `if` inside the `else:` block instead.
 
 ## 29. Breaking out of a loop
 
@@ -435,16 +435,16 @@ A complete script built from the parts above: it shuffles the deck, asks the que
 
 | Call | What it does |
 | --- | --- |
-| `deck(cards, at(x, y), scale(s), back("name"))` | a stack from a list of cards; the first card is on top |
+| `deck(cards, at(x, y), scale(s), back("name"))` | a stack from a list of cards; the first card is on top; `back` defaults to `classic-01` |
 | `standard(52)` / `standard(54)` | the standard deck as a list of cards; `face(UP)` turns it over |
 | `face(UP)` / `face(DOWN)` | the facing taken inside `standard(...)`; `UP` and `DOWN` are the two facings it accepts |
 | `up(cards…)` / `down(cards…)` | mark cards face-up or face-down inside a deck list |
 | `canvas(width, height)` | set the logical stage size in whole pixels, 64 to 4096 each (default 1280 by 720); a setting, before the first action |
 | `notepad(at(x, y), scale(s), size(w, h))` | a notepad value holding text lines; `at` is the centre of the paper; default at (0, 0), scale 1, size 360 x 480 at scale 1; before the first action part of the initial scene, later a creation step; a pad is drawn only when declared |
-| `tempo(ms)` / `anim(share)` | the length of a step in milliseconds (any non-negative number) and the share of it (0 to 1) spent animating; applies to every step after the call, so both may be changed mid-script |
+| `tempo(ms)` / `anim(share)` | the length of a step in milliseconds (any non-negative number, fractions allowed) and the share of it (0 to 1) spent animating; the flight is rounded to whole milliseconds; applies to every step after the call, so both may be changed mid-script |
 | `tilt(deg)` / `tilt(lo, hi)` | the angle each moved card lands at: one finite number fixes it, two pick a fresh number per card on the arc from `lo` to `hi`, wrapping round 360 (default -10 to 20); applies to moves and `flipto` after the call |
-| `wait(ms)` | a step that only pauses for `ms` milliseconds, with its own duration |
-| `move(from, to, n)` | move the top n cards onto another stack; `n` defaults to `all` |
+| `wait(ms)` | a step that only pauses for `ms` milliseconds (non-negative, fractions allowed), with its own duration |
+| `move(from, to, n)` | move the top n cards onto another stack; `n` is a positive whole number and defaults to `all` |
 | `flipto(from, to, n)` | move the top n cards onto another stack and turn the packet over on the way: reversed and every card turned over; `n` defaults to `all` |
 | `flip(stack)` | reverse the stack, turn every card over and mirror each card's tilt (`+x` to `-x`) |
 | `shuffle(stack)` | reorder the cards of a stack at random and reset all tilts to 0 (one animated step; order fixed at compile time) |
@@ -454,7 +454,7 @@ A complete script built from the parts above: it shuffles the deck, asks the que
 | `len(value)` | how many cards, values, characters or lines a stack, a list, a string or a notepad holds |
 | `suit(card)` | a card's suit as `"d"`, `"c"`, `"h"` or `"s"`; `nil` for a joker |
 | `rank(card)` | a card's numeric rank: `A`=1, `2`..`10`, `J`=11, `Q`=12, `K`=13, both jokers 14 |
-| `matches(card, pattern)` | match a card's text against a string pattern: `*` any sequence, `?` one character (`"*h"`, `"10*"`, `"JOKER-?"`) |
+| `matches(card, pattern)` | match a card's whole text against a string pattern: `*` any sequence, `?` one character (`"*h"`, `"10*"`, `"JOKER-?"`) |
 | `append(list, value)` | add a value to a list; storage only, not a step |
 | `append(pad, value)` | write a value as a new line at the bottom of a notepad (a step) |
 | `pad[i] = value`, `pad[i] += value` | rewrite line `i` or add text to it, growing with blank lines past the end (a step) |
@@ -468,4 +468,4 @@ A complete script built from the parts above: it shuffles the deck, asks the que
 
 ## Limits
 
-Compilation validates the entire script before playback. Source length: at most 100000 characters. Expressions may nest at most 256 levels (parentheses, lists, calls, power chains); deeper nesting is a compile error rather than a stack overflow. String values: at most 4000 characters (a notepad line exceeding this is truncated with an ellipsis). Lists: at most 2000 elements (appending or assigning an index past that is an error). Loop iterations: at most 100000 in total. Steps: at most 5000. A number literal too large to represent is an error. `scale` requires a finite number greater than 0; `size` requires finite numbers greater than 0; `at` requires finite numbers; indices must be whole numbers; `tilt` requires finite degrees; `tempo` and `wait` require non-negative numbers of milliseconds; `anim` requires a number in [0, 1]; `canvas` takes two whole numbers from 64 to 4096. `split` produces at most 2000 parts; `join` produces at most 4000 characters.
+There are no user-defined procedures; the calls listed under Every call are the whole vocabulary. Compilation validates the entire script before playback. Source length: at most 100000 characters. Expressions may nest at most 256 levels (parentheses, lists, calls, power chains); deeper nesting is a compile error rather than a stack overflow. String values: at most 4000 characters (a notepad line exceeding this is truncated with an ellipsis). Lists: at most 2000 elements (appending or assigning an index past that is an error). Loop iterations: at most 100000 in total. Steps: at most 5000. A number literal too large to represent is an error. `scale` requires a finite number greater than 0; `size` requires finite numbers greater than 0; `at` requires finite numbers; indices must be whole numbers; `tilt` requires finite degrees; `tempo` and `wait` require non-negative numbers of milliseconds; `anim` requires a number in [0, 1]; `canvas` takes two whole numbers from 64 to 4096. `split` produces at most 2000 parts; `join` produces at most 4000 characters.
