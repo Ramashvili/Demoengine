@@ -179,8 +179,8 @@ function lessonCaption(src) {
 
 /**
  * The examples page's entries: the scripts listed in EXAMPLE_SCRIPTS. Each has
- * its demo on the left and, on the right, its description (the leading `#`
- * comment block) above the script as a code block.
+ * an <h2> heading (the lesson path), its demo on the left and, on the right,
+ * its description (the leading `#` comment block) above the script as a code block.
  */
 function exampleFigures() {
   const dir = join(ROOT, 'lessons');
@@ -189,8 +189,8 @@ function exampleFigures() {
       const source = readFileSync(join(dir, name), 'utf8');
       const caption = lessonCaption(source);
       const path = escHtml(`lessons/${name}`);
-      const cap = caption ? `: ${escHtml(caption)}` : '';
-      return `  <div class="entry">\n    <div class="demo"><card-deck src="lessons/${escHtml(name)}" controls></card-deck></div>\n    <div class="side">\n      <p class="desc"><code>${path}</code>${cap}</p>\n      <pre class="script"><code>${escHtml(source)}</code></pre>\n    </div>\n  </div>`;
+      const desc = caption ? `      <p class="desc">${escHtml(caption)}</p>\n` : '';
+      return `  <section>\n  <h2>${path}</h2>\n  <div class="entry">\n    <div class="demo"><card-deck src="lessons/${escHtml(name)}" controls></card-deck></div>\n    <div class="side">\n${desc}      <pre class="script"><code>${escHtml(source)}</code></pre>\n    </div>\n  </div>\n  </section>`;
     })
     .join('\n');
 }

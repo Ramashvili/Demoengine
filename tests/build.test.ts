@@ -252,11 +252,17 @@ test('the landing Examples page shows only count-depth.txt and decode.txt with d
         if (!line.startsWith('#')) break;
         caption += `${caption ? ' ' : ''}${line.replace(/^#\s?/, '').trim()}`;
       }
-      const desc = `<p class="desc"><code>lessons/${name}</code>${caption ? `: ${caption}` : ''}</p>`;
+      const heading = `<h2>lessons/${name}</h2>`;
+      const desc = caption ? `<p class="desc">${caption}</p>` : '';
       const pre = `<pre class="script"><code>${esc(src)}</code></pre>`;
-      assert.ok(html.includes(desc), `description for ${name}`);
+      assert.ok(html.includes(heading), `heading for ${name}`);
+      if (desc) {
+        assert.ok(html.includes(desc), `description for ${name}`);
+        assert.ok(html.indexOf(heading) < html.indexOf(desc), `heading comes before description for ${name}`);
+        assert.ok(html.indexOf(desc) < html.indexOf(pre), `description comes before code for ${name}`);
+      }
+      assert.ok(html.indexOf(heading) < html.indexOf(pre), `heading comes before code for ${name}`);
       assert.ok(html.includes(pre), `code block for ${name}`);
-      assert.ok(html.indexOf(desc) < html.indexOf(pre), `description comes before code for ${name}`);
     }
     assert.ok(!existsSync(join(out, 'examples.html')), 'old examples.html is stale and removed');
     const playground = readFileSync(join(out, 'playground.html'), 'utf8');

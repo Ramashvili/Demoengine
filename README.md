@@ -106,7 +106,7 @@ Notepad text uses a bundled Iosevka subset, so line wrapping is identical on eve
 Runnable examples live in `lessons/`:
 
 - `lessons/lessons.md` is the numbered language reference, rendered as `lessons.html`.
-- `lessons/count-depth.txt` and `lessons/decode.txt` are the complete example scripts rendered on the landing page `index.html` (the Examples page); other `.txt` scripts in `lessons/` remain available to the lessons. The Playground page `playground.html` is a work-in-progress placeholder.
+- `lessons/count-depth.txt` and `lessons/decode.txt` are the complete example scripts rendered on the landing page `index.html` (the Examples page), each with its own heading, demo, description and code block; other `.txt` scripts in `lessons/` remain available to the lessons. The Playground page `playground.html` is a work-in-progress placeholder.
 - Live site (demonstration and lessons for Demoengine): <https://ramashvili.github.io/Demoengine/> (Examples), <https://ramashvili.github.io/Demoengine/lessons.html> (Lessons), <https://ramashvili.github.io/Demoengine/playground.html> (Playground).
 
 # LIMITS
