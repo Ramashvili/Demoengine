@@ -1,6 +1,6 @@
-# NAME
+# Description
 
-demoengine - card choreography player for web pages
+Demoengine is a card choreography player for web pages.
 
 Demoengine interprets a card script and plays its action sequence on an HTML canvas embedded in a web page. Stacks and notepads are drawn upon a logical stage. The script specifies the actions. When the `controls` attribute is present, the element provides Play/Replay, Step, Reset, a step counter and a scrub slider. It is intended for demonstrating a card technique one action at a time.
 
