@@ -269,7 +269,7 @@ test('the landing Examples page shows only count-depth.txt and decode.txt with d
     }
     assert.ok(!existsSync(join(out, 'examples.html')), 'old examples.html is stale and removed');
     const playground = readFileSync(join(out, 'playground.html'), 'utf8');
-    assert.ok(playground.includes('Work in progress.'), 'Playground is a work-in-progress placeholder');
+    assert.ok(playground.includes('🏗️ under construction'), 'Playground is a work-in-progress placeholder');
     assert.ok(playground.includes('lessons.html'));
     assert.ok(playground.includes('index.html'));
     assert.ok(!playground.includes('<card-deck'), 'no demos or scripts on Playground');

@@ -113,7 +113,7 @@ try {
           if (credits.length !== 3 || !credits.some((t) => t.includes('Iosevka')) || !credits.some((t) => t.includes('MIT License'))) {
             fail(`credits ${credits.length}`);
           }
-          if (wantWip && document.querySelector('.wip')?.textContent !== 'Work in progress.') fail('missing WIP message');
+          if (wantWip && document.querySelector('.wip')?.textContent !== '🏗️ under construction') fail('missing WIP message');
           if (!wantWip && document.querySelector('.wip')) fail('unexpected WIP message');
           if (document.querySelectorAll('noscript').length !== 0) fail('noscript fallback found');
 
