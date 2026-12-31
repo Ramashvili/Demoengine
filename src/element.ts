@@ -248,6 +248,7 @@ export class CardDeckElement extends HTMLElement {
   private syncBar(): void {
     if (this.barEl) {
       this.barEl.hidden = !this.hasAttribute('controls') || (this.player !== null && this.player.total === 0);
+      if (!this.barEl.hidden) this.reserveCountWidth();
       this.layoutBar();
     }
   }
@@ -316,8 +317,16 @@ export class CardDeckElement extends HTMLElement {
   /** Reserve room for the widest counter string (total / total) so the number never changes widths. */
   private reserveCountWidth(): void {
     if (!this.player || !this.countEl) return;
+    const max = `${this.player.total} / ${this.player.total}`;
+    const probe = document.createElement('span');
+    probe.className = 'count';
+    probe.textContent = max;
+    probe.style.cssText = 'position:absolute;display:inline-block;visibility:hidden;pointer-events:none;white-space:nowrap;';
+    this.countEl.parentElement?.appendChild(probe);
+    const w = probe.getBoundingClientRect().width;
+    probe.remove();
     const chars = String(this.player.total).length * 2 + 3;
-    this.countEl.style.minWidth = `${chars}ch`;
+    this.countEl.style.minWidth = w > 0 ? `${Math.ceil(w)}px` : `${chars}ch`;
   }
 
   private build(): void {
@@ -446,7 +455,6 @@ export class CardDeckElement extends HTMLElement {
       this.clearError();
       this.player = new Player(prog);
       this.player.loop = this.hasAttribute('loop');
-      this.reserveCountWidth();
       this.syncBar();
       this.syncControls();
       this.observe();
