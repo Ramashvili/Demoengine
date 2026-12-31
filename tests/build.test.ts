@@ -311,8 +311,8 @@ test('the build turns lessons/lessons.md into a playable lessons page', () => {
       assert.match(nav, new RegExp(`<a href="${page}" aria-current="page">`));
       assert.equal([...nav.matchAll(/aria-current="page"/g)].length, 1, page);
       assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['index.html', 'lessons.html', 'playground.html'], page);
-      assert.ok(h.includes('<p class="credit">Card art:') && h.includes('<p class="credit credit-type">Typeface inside animations:'), page);
-      assert.ok(h.includes('<p class="credit">Demoengine code: <a href="LICENSE">MIT License</a> · <a href="https://github.com/Ramashvili/Demoengine">source on GitHub</a></p>'), page);
+      assert.ok(h.includes('<p class="credit">Card art inside animations:') && h.includes('<p class="credit credit-type">Typeface inside animations:'), page);
+      assert.ok(h.includes('<p class="credit">Demoengine code and this website by Aldin npub19r5davsh6rw0673fzmt9mexazv46hgvmr0nt5pqxkan7gngvu5ysqzngl0: <a href="LICENSE">MIT License</a> · <a href="https://github.com/Ramashvili/Demoengine">source on GitHub</a></p>'), page);
       assert.match(h, /<script src="theme\.js"><\/script>/);
       assert.ok(h.includes('Iosevka'));
     }
