@@ -42,14 +42,14 @@ const NOISE_TILE = (() => {
 
 const STYLE = `
 :host { display: block; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-.wrap { display: flex; flex-direction: column; gap: 0; container-type: inline-size; }
+.wrap { display: flex; flex-direction: column; gap: 0; }
 .frame { border: 1px solid #7d8a75; line-height: 0; }
 canvas { width: 100%; aspect-ratio: ${DEFAULT_CANVAS_W} / ${DEFAULT_CANVAS_H}; height: auto; display: block; background-color: ${STAGE_BG}; background-image: url("${NOISE_TILE}"); background-size: 128px 128px; background-repeat: repeat; }
 .bar { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 0 0 4px 4px; background: #233f35; color: #f1ede2; }
 .progress { display: flex; align-items: center; gap: 8px; flex: 1 1 180px; order: 3; }
 .buttons { display: contents; }
 .bar[hidden] { display: none; }
-button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+button { font: inherit; padding: 6px var(--btn-pad, 14px); border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 button:hover { background: rgba(255, 255, 255, 0.12); }
 .count { flex: 0 0 auto; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0.8; text-align: right; }
 .bar input[type="range"] { flex: 1 1 60px; min-width: 0; width: 0; margin: 0; accent-color: currentColor; }
@@ -59,26 +59,11 @@ button[data-act="step"] { order: 2; }
 button[data-act="reset"] { order: 4; }
 button[data-act="play"] > .state, button[data-act="play"] > .ghost { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; }
 button[data-act="play"] > .ghost { visibility: hidden; }
-.bar.compact button { padding-left: 8px; padding-right: 8px; }
-.bar.compact .buttons { gap: 2px; }
-.bar.tight button { padding-left: 4px; padding-right: 4px; }
-.bar.tight .buttons { gap: 1px; }
-.bar.tiny button { padding-left: 0; padding-right: 0; }
-.bar.tiny .buttons { gap: 0; }
-@media (max-width: 560px) {
-  .bar { flex-wrap: wrap; padding: 6px 3px; }
-  .progress { order: 1; flex: 1 1 100%; }
-  .buttons { order: 2; display: flex; align-items: center; gap: 3px; flex: 1 1 100%; min-width: 0; overflow-x: auto; }
-  .buttons button { flex: 0 0 auto; }
-  .bar button[data-act="reset"] { margin-left: auto; }
-}
-@container (max-width: 540px) {
-  .bar { flex-wrap: wrap; padding: 6px 3px; }
-  .progress { order: 1; flex: 1 1 100%; }
-  .buttons { order: 2; display: flex; align-items: center; gap: 3px; flex: 1 1 100%; min-width: 0; overflow-x: auto; }
-  .buttons button { flex: 0 0 auto; }
-  .bar button[data-act="reset"] { margin-left: auto; }
-}
+.bar.narrow { flex-wrap: wrap; padding: 6px 3px; }
+.bar.narrow .progress { order: 1; flex: 1 1 100%; }
+.bar.narrow .buttons { order: 2; display: flex; align-items: center; gap: var(--btn-gap, 3px); flex: 1 1 100%; min-width: 0; overflow-x: auto; }
+.bar.narrow .buttons button { flex: 0 0 auto; }
+.bar.narrow button[data-act="reset"] { margin-left: auto; }
 `;
 
 /** Bundled monospace face shared by every widget on the page; loaded before the first draw. */
@@ -263,29 +248,69 @@ export class CardDeckElement extends HTMLElement {
   private syncBar(): void {
     if (this.barEl) {
       this.barEl.hidden = !this.hasAttribute('controls') || (this.player !== null && this.player.total === 0);
-      this.fitBar();
+      this.layoutBar();
     }
   }
 
-  /** If wider button text or a narrow widget makes the controls overflow, tighten button padding until they fit. */
-  private fitBar(): void {
+  /**
+   * Pick one of two layouts from the measured bar width: all controls inline
+   * when the buttons and counter fit with a usable slider, else the narrow
+   * layout (progress row on top, Play+Step left / Reset right below). If wider
+   * fonts make the button row itself overflow, shrink only the button padding
+   * (and gap as a last resort) just enough to fit.
+   */
+  private layoutBar(): void {
     if (!this.barEl || this.barEl.hidden) return;
-    const buttons = this.barEl.querySelector('.buttons') as HTMLElement | null;
-    const reset = this.barEl.querySelector('button[data-act="reset"]') as HTMLElement | null;
-    this.barEl.classList.remove('compact', 'tight', 'tiny');
+    const bar = this.barEl;
+    if (bar.clientWidth === 0) return;
+    const buttonsEl = bar.querySelector('.buttons') as HTMLElement | null;
+    const buttons = [...bar.querySelectorAll('button[data-act]')] as HTMLElement[];
+    if (!buttonsEl || buttons.length !== 3 || !this.countEl) return;
+
+    // Measure natural button widths in the inline layout with default padding.
+    bar.classList.remove('narrow');
+    bar.style.removeProperty('--btn-pad');
+    bar.style.removeProperty('--btn-gap');
+    const natural = buttons.reduce((sum, b) => sum + b.getBoundingClientRect().width, 0);
+    const countW = this.countEl.getBoundingClientRect().width;
+    const WIDE_GAP = 8;
+    const WIDE_PAD = 16;
+    const MIN_SLIDER = 80;
+    const wideNeeded = natural + 3 * WIDE_GAP + (countW + 8 + MIN_SLIDER) + WIDE_PAD;
+    if (bar.clientWidth + 0.5 >= wideNeeded) return;
+
+    bar.classList.add('narrow');
+    let pad = 14;
+    let gap = 3;
+    bar.style.setProperty('--btn-pad', `${pad}px`);
+    bar.style.setProperty('--btn-gap', `${gap}px`);
+    const reset = bar.querySelector('button[data-act="reset"]') as HTMLElement | null;
     const over = () => {
-      const padR = parseFloat(getComputedStyle(this.barEl).paddingRight) || 0;
-      const innerRight = this.barEl.getBoundingClientRect().right - padR;
+      const padR = parseFloat(getComputedStyle(bar).paddingRight) || 0;
+      const innerRight = bar.getBoundingClientRect().right - padR;
       return (
-        this.barEl.scrollWidth > this.barEl.clientWidth + 0.5 ||
-        (buttons !== null && buttons.scrollWidth > buttons.clientWidth + 0.5) ||
+        buttonsEl.scrollWidth > buttonsEl.clientWidth + 0.5 ||
+        bar.scrollWidth > bar.clientWidth + 0.5 ||
         (reset !== null && reset.getBoundingClientRect().right > innerRight + 0.5)
       );
     };
-    if (!over()) return;
-    this.barEl.classList.add('compact');
-    if (over()) this.barEl.classList.add('tight');
-    if (over()) this.barEl.classList.add('tiny');
+    while (over() && (pad > 0 || gap > 0)) {
+      const overflow = Math.max(0, buttonsEl.scrollWidth - buttonsEl.clientWidth);
+      if (pad > 0) {
+        const next = Math.max(0, pad - Math.max(1, Math.ceil(overflow / 6)));
+        if (next !== pad) {
+          pad = next;
+          bar.style.setProperty('--btn-pad', `${pad}px`);
+          continue;
+        }
+      }
+      if (gap > 0) {
+        gap -= 1;
+        bar.style.setProperty('--btn-gap', `${gap}px`);
+        continue;
+      }
+      break;
+    }
   }
 
   /** Reserve room for the widest counter string (total / total) so the number never changes widths. */
@@ -444,7 +469,7 @@ export class CardDeckElement extends HTMLElement {
 
   private resize(): void {
     if (!this.canvas) return;
-    this.fitBar();
+    this.layoutBar();
     const dpr = window.devicePixelRatio || 1;
     const cssW = this.canvas.clientWidth || this.clientWidth || 640;
     const w = Math.max(1, Math.round(cssW * dpr));

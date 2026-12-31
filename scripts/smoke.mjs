@@ -216,6 +216,56 @@ try {
     }
     await page.close();
   }
+  // Layout must follow resizes and larger page fonts without overflowing or moving Reset out.
+  {
+    const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+    await page.goto(origin + '/', { waitUntil: 'load' });
+    await page.waitForFunction(() => {
+      const els = [...document.querySelectorAll('card-deck')];
+      return els.length === 2 && els.every((e) => e.player || e.hasAttribute('data-error'));
+    });
+    const readBar = () => page.evaluate(() => {
+      const e = document.querySelector('card-deck');
+      const sr = e.shadowRoot;
+      const bar = sr.querySelector('.bar');
+      const play = sr.querySelector('button[data-act="play"]');
+      const step = sr.querySelector('button[data-act="step"]');
+      const reset = sr.querySelector('button[data-act="reset"]');
+      const progress = sr.querySelector('.progress');
+      const R = (el) => { const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, right: b.right, bottom: b.bottom }; };
+      const row = (u, v) => u.y < v.bottom && v.y < u.bottom;
+      const a = R(play), s = R(step), r = R(reset), p = R(progress), b = R(bar);
+      const style = getComputedStyle(bar);
+      const innerLeft = b.x + (parseFloat(style.paddingLeft) || 0);
+      const innerRight = b.right - (parseFloat(style.paddingRight) || 0);
+      const inline = row(a, p) && row(p, r) && row(a, r);
+      const wrapped = !row(a, p) && row(a, s) && row(s, r) && p.bottom <= a.y + 1;
+      const btns = sr.querySelector('.buttons');
+      return {
+        state: inline ? 'inline' : wrapped ? 'wrapped' : 'BAD',
+        resetInside: r.right <= innerRight + 0.5 && a.x >= innerLeft - 0.5,
+        noOverflow: bar.scrollWidth <= bar.clientWidth + 0.5 && btns.scrollWidth <= btns.clientWidth + 0.5,
+      };
+    });
+    assert.equal((await readBar()).state, 'inline', 'resize start inline');
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.waitForTimeout(150);
+    let m = await readBar();
+    assert.equal(m.state, 'wrapped', 'resize to 320 wraps');
+    assert.ok(m.resetInside && m.noOverflow, `resize 320 fit ${JSON.stringify(m)}`);
+    await page.setViewportSize({ width: 1400, height: 900 });
+    await page.waitForTimeout(150);
+    assert.equal((await readBar()).state, 'inline', 'resize back to 1400 inline');
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.waitForTimeout(150);
+    await page.evaluate(() => { document.body.style.fontSize = '24px'; });
+    await page.waitForTimeout(150);
+    m = await readBar();
+    assert.ok(m.state === 'wrapped' || m.state === 'inline', `large font state ${JSON.stringify(m)}`);
+    assert.ok(m.noOverflow && m.resetInside, `large font fit ${JSON.stringify(m)}`);
+    await page.close();
+    console.log('smoke: resize and large-font layout ok');
+  }
   // Buttons keep their natural width across all viewports and pages.
   const base = buttonWidths.get('/')?.get(1400);
   assert.ok(base, 'missing 1400px baseline widths');
