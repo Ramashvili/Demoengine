@@ -28,6 +28,7 @@
   h2 { font-size: 18px; margin: 30px 0 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
   p { margin: 0 0 10px; }
   code { font: 0.92em ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; background: var(--code-bg); padding: 1px 4px; border-radius: 3px; }
+  .intro { max-width: 72ch; margin: 0 0 8px; }
   .entry { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr); gap: 16px 24px; align-items: start; margin: 0 0 26px; }
   .demo { min-width: 0; }
   .demo card-deck { display: block; width: 100%; }
@@ -64,6 +65,11 @@
     <a href="lessons.html">Lessons</a>
     <a href="playground.html">Playground</a>
   </nav>
+  <div class="intro">
+    <p>Demoengine is a card choreography player for web pages.</p>
+    <p>Demoengine interprets a card script and plays its action sequence on an HTML canvas embedded in a web page. Stacks and notepads are drawn upon a logical stage. The script specifies the actions. When the <code>controls</code> attribute is present, the element provides Play/Replay, Step, Reset, a step counter and a scrub slider. It is intended for demonstrating a card technique one action at a time.</p>
+    <p><a href="https://github.com/Ramashvili/Demoengine">Source code on GitHub</a></p>
+  </div>
 <!--EXAMPLES-->
   <p class="credit">Card art: <a href="https://totalnonsense.com/open-source-vector-playing-cards/">Vector Playing Cards 3.2</a> by Chris Aguilar, © 2011, 2021 · under <a href="assets/licenses/LGPL-3.0.txt">LGPL 3.0</a> (GPL 3.0 terms incorporated) · <a href="assets/licenses/GPL-3.0.txt">GPL 3.0 text</a> · <a href="assets/licenses/AUTHORS.txt">authors</a></p>
   <p class="credit credit-type">Typeface inside animations: <a href="https://typeof.net/Iosevka/">Iosevka</a> subset by Renzhi Li (Belleve Invis), under <a href="assets/licenses/OFL-Iosevka.txt">SIL OFL 1.1</a></p>
