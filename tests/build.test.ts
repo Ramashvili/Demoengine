@@ -238,7 +238,7 @@ test('the landing Examples page shows only count-depth.txt and decode.txt with d
     assert.ok(!html.includes('<!--EXAMPLES-->'), 'marker is substituted');
     assert.ok(html.includes('<p>Demoengine is a card choreography player for web pages.</p>'), 'landing intro sentence');
     assert.ok(html.includes('When the <code>controls</code> attribute is present, the element provides Play/Replay, Step, Reset, a step counter and a scrub slider.'), 'landing intro description');
-    assert.ok(html.includes('<a href="https://github.com/Ramashvili/Demoengine">Source code on GitHub</a>'), 'landing GitHub link');
+    assert.ok(html.includes('<a href="https://github.com/Ramashvili/Demoengine">Source code</a>'), 'landing GitHub link');
     assert.ok(!html.includes('Fallback for browsers without JavaScript'), 'no no-JavaScript fallback blocks');
     const names = ['count-depth.txt', 'decode.txt'];
     const srcs = [...html.matchAll(/<card-deck src="lessons\/([^"]+)" controls><\/card-deck>/g)].map((m) => m[1]);
