@@ -163,34 +163,18 @@ function lessonsDocPage(md) {
 
 const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** A lesson's caption is its leading `#` comment block (one line), else ''. */
-function lessonCaption(src) {
-  const lines = [];
-  for (const line of src.split(/\r?\n/)) {
-    if (line.trim() === '') {
-      if (lines.length === 0) continue;
-      break;
-    }
-    if (!line.startsWith('#')) break;
-    lines.push(line.replace(/^#\s?/, '').trim());
-  }
-  return lines.join(' ').trim();
-}
-
 /**
  * The examples page's entries: the scripts listed in EXAMPLE_SCRIPTS. Each has
- * an <h2> heading (the lesson path), its demo on the left and, on the right,
- * its description (the leading `#` comment block) above the script as a code block.
+ * an <h2> heading (the lesson path), its demo on the left and its script as a
+ * code block on the right; the leading `#` comments in that script describe it.
  */
 function exampleFigures() {
   const dir = join(ROOT, 'lessons');
   return EXAMPLE_SCRIPTS
     .map((name) => {
       const source = readFileSync(join(dir, name), 'utf8');
-      const caption = lessonCaption(source);
       const path = escHtml(`lessons/${name}`);
-      const desc = caption ? `      <p class="desc">${escHtml(caption)}</p>\n` : '';
-      return `  <section>\n  <h2>${path}</h2>\n  <div class="entry">\n    <div class="demo"><card-deck src="lessons/${escHtml(name)}" controls></card-deck></div>\n    <div class="side">\n${desc}      <pre class="script"><code>${escHtml(source)}</code></pre>\n    </div>\n  </div>\n  </section>`;
+      return `  <section>\n  <h2>${path}</h2>\n  <div class="entry">\n    <div class="demo"><card-deck src="lessons/${escHtml(name)}" controls></card-deck></div>\n    <div class="side">\n      <pre class="script"><code>${escHtml(source)}</code></pre>\n    </div>\n  </div>\n  </section>`;
     })
     .join('\n');
 }

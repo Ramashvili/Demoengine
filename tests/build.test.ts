@@ -230,7 +230,7 @@ test('a default build succeeds with a broken lesson and reports its error after 
   }
 });
 
-test('the landing Examples page shows only count-depth.txt and decode.txt with description and code beside each demo', () => {
+test('the landing Examples page shows only count-depth.txt and decode.txt with a heading and code beside each demo', () => {
   withOut((out) => {
     const r = runBuild(['--out', out]);
     assert.equal(r.status, 0, r.stderr);
@@ -249,24 +249,13 @@ test('the landing Examples page shows only count-depth.txt and decode.txt with d
     const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     for (const name of names) {
       const src = readFileSync(join(ROOT, 'lessons', name), 'utf8');
-      let caption = '';
-      for (const line of src.split(/\r?\n/)) {
-        if (line.trim() === '' && caption === '') continue;
-        if (!line.startsWith('#')) break;
-        caption += `${caption ? ' ' : ''}${line.replace(/^#\s?/, '').trim()}`;
-      }
       const heading = `<h2>lessons/${name}</h2>`;
-      const desc = caption ? `<p class="desc">${caption}</p>` : '';
       const pre = `<pre class="script"><code>${esc(src)}</code></pre>`;
       assert.ok(html.includes(heading), `heading for ${name}`);
-      if (desc) {
-        assert.ok(html.includes(desc), `description for ${name}`);
-        assert.ok(html.indexOf(heading) < html.indexOf(desc), `heading comes before description for ${name}`);
-        assert.ok(html.indexOf(desc) < html.indexOf(pre), `description comes before code for ${name}`);
-      }
       assert.ok(html.indexOf(heading) < html.indexOf(pre), `heading comes before code for ${name}`);
       assert.ok(html.includes(pre), `code block for ${name}`);
     }
+    assert.ok(!html.includes('<p class="desc">'), 'no redundant description paragraphs on the landing page');
     assert.ok(!existsSync(join(out, 'examples.html')), 'old examples.html is stale and removed');
     const playground = readFileSync(join(out, 'playground.html'), 'utf8');
     assert.ok(playground.includes('🏗️ under construction'), 'Playground is a work-in-progress placeholder');

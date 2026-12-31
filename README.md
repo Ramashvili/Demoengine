@@ -102,7 +102,7 @@ Notepad text is rendered in a bundled Iosevka subset, so line wrapping is identi
 Runnable examples are provided under `lessons/`:
 
 - `lessons/lessons.md`: the numbered language reference, rendered as `lessons.html`.
-- `lessons/count-depth.txt` and `lessons/decode.txt`: the complete example scripts rendered on the landing page `index.html` (the Examples page), each with its own heading, demonstration, description and code block; other `.txt` scripts in `lessons/` remain available to the lessons. The Playground page `playground.html` is a work-in-progress placeholder.
+- `lessons/count-depth.txt` and `lessons/decode.txt`: the complete example scripts rendered on the landing page `index.html` (the Examples page), each with its own heading, demonstration and code block; other `.txt` scripts in `lessons/` remain available to the lessons. The Playground page `playground.html` is a work-in-progress placeholder.
 - Live site (demonstration and lessons for Demoengine): <https://ramashvili.github.io/Demoengine/> (Examples), <https://ramashvili.github.io/Demoengine/lessons.html> (Lessons), <https://ramashvili.github.io/Demoengine/playground.html> (Playground).
 
 # LIMITS
