@@ -316,3 +316,27 @@ test('the build turns lessons/lessons.md into a playable lessons page', () => {
     assert.match(readFileSync(join(out, 'theme.js'), 'utf8'), /demoengine-theme/);
   });
 });
+
+test('built pages have no broken local links and ship the required files', () => {
+  withOut((out) => {
+    const r = runBuild(['--out', out]);
+    assert.equal(r.status, 0, r.stderr);
+    const pages = ['index.html', 'lessons.html', 'playground.html'];
+    const missing: string[] = [];
+    for (const page of pages) {
+      const html = readFileSync(join(out, page), 'utf8');
+      for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+        const ref = m[1];
+        if (ref.startsWith('http:') || ref.startsWith('https:') || ref.startsWith('data:') || ref.startsWith('#')) continue;
+        const target = ref.split('#')[0];
+        if (!target) continue;
+        if (!existsSync(join(out, target))) missing.push(`${page}: ${ref}`);
+      }
+    }
+    assert.deepEqual(missing, []);
+    for (const need of ['cards.js', 'cards.esm.js', 'LICENSE', 'theme.js', 'assets/faces.pack', 'assets/fonts/demoengine-mono.woff2', 'assets/licenses/OFL-Iosevka.txt', 'lessons/lessons.md']) {
+      assert.ok(existsSync(join(out, need)), `missing dist/${need}`);
+    }
+    assert.equal(existsSync(join(out, 'examples.html')), false, 'stale examples.html');
+  });
+});

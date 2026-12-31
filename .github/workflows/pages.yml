@@ -24,8 +24,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm run smoke
       - run: touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
